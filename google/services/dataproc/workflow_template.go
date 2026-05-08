@@ -741,10 +741,11 @@ func (r *WorkflowTemplatePlacementManagedClusterConfigMasterConfig) HashCode() s
 }
 
 type WorkflowTemplatePlacementManagedClusterConfigMasterConfigDiskConfig struct {
-	empty          bool    `json:"-"`
-	BootDiskType   *string `json:"bootDiskType"`
-	BootDiskSizeGb *int64  `json:"bootDiskSizeGb"`
-	NumLocalSsds   *int64  `json:"numLocalSsds"`
+	empty             bool    `json:"-"`
+	BootDiskType      *string `json:"bootDiskType"`
+	BootDiskSizeGb    *int64  `json:"bootDiskSizeGb"`
+	NumLocalSsds      *int64  `json:"numLocalSsds"`
+	LocalSsdInterface *string `json:"localSsdInterface"`
 }
 
 type jsonWorkflowTemplatePlacementManagedClusterConfigMasterConfigDiskConfig WorkflowTemplatePlacementManagedClusterConfigMasterConfigDiskConfig
@@ -767,6 +768,8 @@ func (r *WorkflowTemplatePlacementManagedClusterConfigMasterConfigDiskConfig) Un
 		r.BootDiskSizeGb = res.BootDiskSizeGb
 
 		r.NumLocalSsds = res.NumLocalSsds
+
+		r.LocalSsdInterface = res.LocalSsdInterface
 
 	}
 	return nil
@@ -964,10 +967,11 @@ func (r *WorkflowTemplatePlacementManagedClusterConfigWorkerConfig) HashCode() s
 }
 
 type WorkflowTemplatePlacementManagedClusterConfigWorkerConfigDiskConfig struct {
-	empty          bool    `json:"-"`
-	BootDiskType   *string `json:"bootDiskType"`
-	BootDiskSizeGb *int64  `json:"bootDiskSizeGb"`
-	NumLocalSsds   *int64  `json:"numLocalSsds"`
+	empty             bool    `json:"-"`
+	BootDiskType      *string `json:"bootDiskType"`
+	BootDiskSizeGb    *int64  `json:"bootDiskSizeGb"`
+	NumLocalSsds      *int64  `json:"numLocalSsds"`
+	LocalSsdInterface *string `json:"localSsdInterface"`
 }
 
 type jsonWorkflowTemplatePlacementManagedClusterConfigWorkerConfigDiskConfig WorkflowTemplatePlacementManagedClusterConfigWorkerConfigDiskConfig
@@ -990,6 +994,8 @@ func (r *WorkflowTemplatePlacementManagedClusterConfigWorkerConfigDiskConfig) Un
 		r.BootDiskSizeGb = res.BootDiskSizeGb
 
 		r.NumLocalSsds = res.NumLocalSsds
+
+		r.LocalSsdInterface = res.LocalSsdInterface
 
 	}
 	return nil
@@ -1187,10 +1193,11 @@ func (r *WorkflowTemplatePlacementManagedClusterConfigSecondaryWorkerConfig) Has
 }
 
 type WorkflowTemplatePlacementManagedClusterConfigSecondaryWorkerConfigDiskConfig struct {
-	empty          bool    `json:"-"`
-	BootDiskType   *string `json:"bootDiskType"`
-	BootDiskSizeGb *int64  `json:"bootDiskSizeGb"`
-	NumLocalSsds   *int64  `json:"numLocalSsds"`
+	empty             bool    `json:"-"`
+	BootDiskType      *string `json:"bootDiskType"`
+	BootDiskSizeGb    *int64  `json:"bootDiskSizeGb"`
+	NumLocalSsds      *int64  `json:"numLocalSsds"`
+	LocalSsdInterface *string `json:"localSsdInterface"`
 }
 
 type jsonWorkflowTemplatePlacementManagedClusterConfigSecondaryWorkerConfigDiskConfig WorkflowTemplatePlacementManagedClusterConfigSecondaryWorkerConfigDiskConfig
@@ -1213,6 +1220,8 @@ func (r *WorkflowTemplatePlacementManagedClusterConfigSecondaryWorkerConfigDiskC
 		r.BootDiskSizeGb = res.BootDiskSizeGb
 
 		r.NumLocalSsds = res.NumLocalSsds
+
+		r.LocalSsdInterface = res.LocalSsdInterface
 
 	}
 	return nil

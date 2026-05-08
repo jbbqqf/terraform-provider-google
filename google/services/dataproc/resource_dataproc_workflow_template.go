@@ -24,6 +24,7 @@ import (
 
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/customdiff"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
+	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/validation"
 	dcl "github.com/hashicorp/terraform-provider-google/google/tpgdclresource"
 	"github.com/hashicorp/terraform-provider-google/google/tpgresource"
 	transport_tpg "github.com/hashicorp/terraform-provider-google/google/transport"
@@ -1535,6 +1536,14 @@ func DataprocWorkflowTemplatePlacementManagedClusterConfigMasterConfigDiskConfig
 				Description: "Optional. Type of the boot disk (default is \"pd-standard\"). Valid values: \"pd-balanced\" (Persistent Disk Balanced Solid State Drive), \"pd-ssd\" (Persistent Disk Solid State Drive), or \"pd-standard\" (Persistent Disk Hard Disk Drive). See [Disk types](https://cloud.google.com/compute/docs/disks#disk-types).",
 			},
 
+			"local_ssd_interface": {
+				Type:         schema.TypeString,
+				Optional:     true,
+				ForceNew:     true,
+				ValidateFunc: validation.StringInSlice([]string{"nvme", "scsi"}, false),
+				Description:  `Interface type of local SSDs (default is "scsi"). Valid values: "scsi" (Small Computer System Interface), "nvme" (Non-Volatile Memory Express).`,
+			},
+
 			"num_local_ssds": {
 				Type:        schema.TypeInt,
 				Computed:    true,
@@ -1681,6 +1690,14 @@ func DataprocWorkflowTemplatePlacementManagedClusterConfigSecondaryWorkerConfigD
 				Optional:    true,
 				ForceNew:    true,
 				Description: "Optional. Type of the boot disk (default is \"pd-standard\"). Valid values: \"pd-balanced\" (Persistent Disk Balanced Solid State Drive), \"pd-ssd\" (Persistent Disk Solid State Drive), or \"pd-standard\" (Persistent Disk Hard Disk Drive). See [Disk types](https://cloud.google.com/compute/docs/disks#disk-types).",
+			},
+
+			"local_ssd_interface": {
+				Type:         schema.TypeString,
+				Optional:     true,
+				ForceNew:     true,
+				ValidateFunc: validation.StringInSlice([]string{"nvme", "scsi"}, false),
+				Description:  `Interface type of local SSDs (default is "scsi"). Valid values: "scsi" (Small Computer System Interface), "nvme" (Non-Volatile Memory Express).`,
 			},
 
 			"num_local_ssds": {
@@ -1985,6 +2002,14 @@ func DataprocWorkflowTemplatePlacementManagedClusterConfigWorkerConfigDiskConfig
 				Optional:    true,
 				ForceNew:    true,
 				Description: "Optional. Type of the boot disk (default is \"pd-standard\"). Valid values: \"pd-balanced\" (Persistent Disk Balanced Solid State Drive), \"pd-ssd\" (Persistent Disk Solid State Drive), or \"pd-standard\" (Persistent Disk Hard Disk Drive). See [Disk types](https://cloud.google.com/compute/docs/disks#disk-types).",
+			},
+
+			"local_ssd_interface": {
+				Type:         schema.TypeString,
+				Optional:     true,
+				ForceNew:     true,
+				ValidateFunc: validation.StringInSlice([]string{"nvme", "scsi"}, false),
+				Description:  `Interface type of local SSDs (default is "scsi"). Valid values: "scsi" (Small Computer System Interface), "nvme" (Non-Volatile Memory Express).`,
 			},
 
 			"num_local_ssds": {
@@ -3576,9 +3601,10 @@ func expandDataprocWorkflowTemplatePlacementManagedClusterConfigMasterConfigDisk
 	}
 	obj := objArr[0].(map[string]interface{})
 	return &WorkflowTemplatePlacementManagedClusterConfigMasterConfigDiskConfig{
-		BootDiskSizeGb: dcl.Int64(int64(obj["boot_disk_size_gb"].(int))),
-		BootDiskType:   dcl.String(obj["boot_disk_type"].(string)),
-		NumLocalSsds:   dcl.Int64OrNil(int64(obj["num_local_ssds"].(int))),
+		BootDiskSizeGb:    dcl.Int64(int64(obj["boot_disk_size_gb"].(int))),
+		BootDiskType:      dcl.String(obj["boot_disk_type"].(string)),
+		LocalSsdInterface: dcl.String(obj["local_ssd_interface"].(string)),
+		NumLocalSsds:      dcl.Int64OrNil(int64(obj["num_local_ssds"].(int))),
 	}
 }
 
@@ -3587,9 +3613,10 @@ func flattenDataprocWorkflowTemplatePlacementManagedClusterConfigMasterConfigDis
 		return nil
 	}
 	transformed := map[string]interface{}{
-		"boot_disk_size_gb": obj.BootDiskSizeGb,
-		"boot_disk_type":    obj.BootDiskType,
-		"num_local_ssds":    obj.NumLocalSsds,
+		"boot_disk_size_gb":   obj.BootDiskSizeGb,
+		"boot_disk_type":      obj.BootDiskType,
+		"local_ssd_interface": obj.LocalSsdInterface,
+		"num_local_ssds":      obj.NumLocalSsds,
 	}
 
 	return []interface{}{transformed}
@@ -3717,9 +3744,10 @@ func expandDataprocWorkflowTemplatePlacementManagedClusterConfigSecondaryWorkerC
 	}
 	obj := objArr[0].(map[string]interface{})
 	return &WorkflowTemplatePlacementManagedClusterConfigSecondaryWorkerConfigDiskConfig{
-		BootDiskSizeGb: dcl.Int64(int64(obj["boot_disk_size_gb"].(int))),
-		BootDiskType:   dcl.String(obj["boot_disk_type"].(string)),
-		NumLocalSsds:   dcl.Int64OrNil(int64(obj["num_local_ssds"].(int))),
+		BootDiskSizeGb:    dcl.Int64(int64(obj["boot_disk_size_gb"].(int))),
+		BootDiskType:      dcl.String(obj["boot_disk_type"].(string)),
+		LocalSsdInterface: dcl.String(obj["local_ssd_interface"].(string)),
+		NumLocalSsds:      dcl.Int64OrNil(int64(obj["num_local_ssds"].(int))),
 	}
 }
 
@@ -3728,9 +3756,10 @@ func flattenDataprocWorkflowTemplatePlacementManagedClusterConfigSecondaryWorker
 		return nil
 	}
 	transformed := map[string]interface{}{
-		"boot_disk_size_gb": obj.BootDiskSizeGb,
-		"boot_disk_type":    obj.BootDiskType,
-		"num_local_ssds":    obj.NumLocalSsds,
+		"boot_disk_size_gb":   obj.BootDiskSizeGb,
+		"boot_disk_type":      obj.BootDiskType,
+		"local_ssd_interface": obj.LocalSsdInterface,
+		"num_local_ssds":      obj.NumLocalSsds,
 	}
 
 	return []interface{}{transformed}
@@ -3968,9 +3997,10 @@ func expandDataprocWorkflowTemplatePlacementManagedClusterConfigWorkerConfigDisk
 	}
 	obj := objArr[0].(map[string]interface{})
 	return &WorkflowTemplatePlacementManagedClusterConfigWorkerConfigDiskConfig{
-		BootDiskSizeGb: dcl.Int64(int64(obj["boot_disk_size_gb"].(int))),
-		BootDiskType:   dcl.String(obj["boot_disk_type"].(string)),
-		NumLocalSsds:   dcl.Int64OrNil(int64(obj["num_local_ssds"].(int))),
+		BootDiskSizeGb:    dcl.Int64(int64(obj["boot_disk_size_gb"].(int))),
+		BootDiskType:      dcl.String(obj["boot_disk_type"].(string)),
+		LocalSsdInterface: dcl.String(obj["local_ssd_interface"].(string)),
+		NumLocalSsds:      dcl.Int64OrNil(int64(obj["num_local_ssds"].(int))),
 	}
 }
 
@@ -3979,9 +4009,10 @@ func flattenDataprocWorkflowTemplatePlacementManagedClusterConfigWorkerConfigDis
 		return nil
 	}
 	transformed := map[string]interface{}{
-		"boot_disk_size_gb": obj.BootDiskSizeGb,
-		"boot_disk_type":    obj.BootDiskType,
-		"num_local_ssds":    obj.NumLocalSsds,
+		"boot_disk_size_gb":   obj.BootDiskSizeGb,
+		"boot_disk_type":      obj.BootDiskType,
+		"local_ssd_interface": obj.LocalSsdInterface,
+		"num_local_ssds":      obj.NumLocalSsds,
 	}
 
 	return []interface{}{transformed}
